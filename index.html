@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ca">
+    <head>
+        <title>Examen Javascript</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="css/tv.css" rel="stylesheet">
+    </head>
+    <body>
+        <div id="title">
+            <h1>Examen Vanilla JS</h1>
+        </div>
+        <div id="timer">5</div>
+        <div id="screen">
+            <img src="img/tv.png" alt="tv" id="tv">
+            <video autoplay loop id="program">
+                <source src="videos/alldayfilms.webm" type="video/webm" id="program-source">
+            </video>
+        </div>
+        <div id="cabinet">
+            <img src="img/tvcabinet.png" alt="cabinet" id="tvcabinet">
+
+            <div id="remote">
+                <button id="anterior" class="button">&lt;&lt;</button>
+                <button id="play" class="button">Play</button>
+                <button id="stop" class="button">Stop</button>
+                <button id="seguent" class="button">&gt;&gt;</button>
+            </div>
+        </div>
+
+
+
+
+        <script>
+            /* EXAMEN JS - ESCRIVIU AQUÍ LA VOSTRA SOLUCIÓ */
+            //model
+            const canals = [
+                {canal: 1, fitxer: "videos/alldayfilms.webm" },
+                {canal: 2, fitxer: "videos/kidstv.webm" },
+                {canal: 3, fitxer: "videos/natureplus.webm" },
+                {canal: 4, fitxer: "videos/sportstv.webm" },
+                {canal: 5, fitxer: "videos/technologytoday.webm" },
+                {canal: 6, fitxer: "videos/xtremsports.webm" },
+            ];
+            //service
+            function actualitzaCanal(video,indexCanal) {
+                const source = document.querySelector("#program-source");
+                source.src = canals[indexCanal].fitxer;
+                video.load();
+                video.play();
+            }
+
+            /*function canalsPay() {
+                setTimeout()
+
+            }*/
+
+            //vista
+            function playButton() {
+                const program = document.querySelector("#program");
+                const button = document.querySelector('#play');
+                button.addEventListener('click', () => {
+                    program.play();
+                })
+            }
+            function stopButton() {
+                const program = document.querySelector("#program");
+                const button = document.querySelector('#stop');
+                button.addEventListener('click', () => {
+                    program.pause();
+                })
+            }
+
+            function programs() {
+                let index = 0;
+                const program = document.querySelector("#program");
+                const anterior = document.querySelector("#anterior");
+                const seguent = document.querySelector("#seguent");
+                seguent.addEventListener("click", () => {
+                    index = (index + 1) % canals.length;
+                    actualitzaCanal(program, index);
+                })
+
+                anterior.addEventListener("click", () => {
+                    index = (index - 1 + canals.length) % canals.length;
+                    actualitzaCanal(program,index);
+                })
+
+            }
+
+            function paintButtons() {
+                let newWindow;
+                const body = document.querySelector("body");
+                const buttonPay = document.createElement("button");
+                buttonPay.innerHTML = "Pay";
+                buttonPay.style.width = "100px";
+                buttonPay.style.height = "80px";
+                buttonPay.addEventListener("click", () => {
+                    newWindow = window.open("https://paypal.com", "_blank", "height=600, width=400");
+                })
+
+                const buttonClose = document.createElement("button");
+                buttonClose.innerHTML = "Close Window";
+                buttonClose.style.width = "100px";
+                buttonClose.style.height = "80px";
+                buttonClose.addEventListener("click", () => {
+                    newWindow.close();
+                })
+
+                body.appendChild(buttonPay);
+                body.appendChild(buttonClose);
+            }
+            //init
+            function init() {
+                playButton();
+                stopButton();
+                programs();
+                paintButtons();
+            }
+            init();
+        </script>
+    </body>
+</html>
